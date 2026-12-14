@@ -41,7 +41,10 @@ task('craft:storage', function () {
 });
 
 desc('Runs pending Craft CMS migrations and applies pending project config changes');
-task('craft:up', craft('up --interactive=0'))->once();
+task('craft:up', [
+    craft('up --interactive=0'),
+    craft('cache/flush-schema db')
+])->once();
 
 // Deployment tasks
 desc('Deploys your project');
