@@ -72,8 +72,9 @@ task('deploy', [
     'deploy:prepare',
     'deploy:vendors',
     'craft:up',
-    'craft:clear-caches/all',
     'deploy:publish',
+    // Clear caches after deployment to ensure that any changes to templates, assets, or config are reflected immediately
+    'craft:clear-caches/all', 
 ]);
 
 after('deploy:failed', 'craft:fail-warning');
